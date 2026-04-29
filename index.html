@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>四参数计算器</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      background: #f7f7f7;
+    }
+    .input-group {
+      margin-bottom: 15px;
+    }
+    input {
+      padding: 5px;
+      width: 100px;
+    }
+    .label {
+      display: inline-block;
+      width: 300px; /* 足够显示名称 + 符号 + 单位 */
+    }
+    .result {
+      margin-top: 20px;
+      font-weight: bold;
+      color: blue;
+    }
+  </style>
+</head>
+<body>
+
+<h2>四参数计算器</h2>
+
+<!-- 第一个参数 -->
+<div class="input-group">
+  <span class="label">石膏(含自由水)处理量 mgy-H<sub>2</sub>O (kg):</span>
+  <input id="mgyH2O" type="number" step="0.01" value="1" oninput="calculate()">
+</div>
+
+<!-- 第二个参数 -->
+<div class="input-group">
+  <span class="label">θH<sub>2</sub>O-f (单位):</span>
+  <input id="thetaH2Of" type="number" step="0.01" value="16" oninput="calculate()">
+</div>
+
+<!-- 第三个参数 -->
+<div class="input-group">
+  <span class="label">mgy:</span>
+  <span id="mgyResult">-</span>
+</div>
+
+<!-- 第四个参数 -->
+<div class="input-group">
+  <span class="label">ui:</span>
+  <span id="uiResult">-</span>
+</div>
+
+<script>
+function calculate() {
+  const mgyH2O = Number(document.getElementById('mgyH2O').value);
+  const thetaH2Of = Number(document.getElementById('thetaH2Of').value);
+
+  // 第三个参数公式
+  const mgy = mgyH2O * (100 - thetaH2Of) / 100;
+
+  // 第四个参数公式
+  const ui = mgy * 3;
+
+  // 显示结果
+  document.getElementById('mgyResult').innerText = mgy.toFixed(2);
+  document.getElementById('uiResult').innerText = ui.toFixed(2);
+}
+calculate(); // 初始化显示
+</script>
+
+</body>
+</html>
